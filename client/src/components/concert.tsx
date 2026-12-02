@@ -6,10 +6,10 @@ import { API_URL } from "@/const";
 
 interface Concert {
   id: number;
-  address: string;
+  address: string | null;
   city: string;
-  date_concert: string;
-  time_concert: string;
+  date_concert: string | null;
+  time_concert: string | null;
 }
 
 export default function ConcertsSection() {
@@ -155,18 +155,22 @@ export default function ConcertsSection() {
                     className="text-[#e8a820] font-bold text-base"
                     style={{ fontFamily: "'Playfair Display', serif" }}
                   >
-                    {new Date(concert.date_concert).toLocaleDateString("fr-BE", {
-                      day: "2-digit",
-                      month: "long",
-                      year: "numeric",
-                    })}
+                    {concert.date_concert
+                      ? new Date(concert.date_concert).toLocaleDateString("fr-BE", {
+                          day: "2-digit",
+                          month: "long",
+                          year: "numeric",
+                        })
+                      : "Date non disponible"}
                   </div>
 
                   <div
                     className="text-[#f5f0e8]/40 text-xs tracking-widest uppercase"
                     style={{ fontFamily: "'Oswald', sans-serif" }}
                   >
-                    {concert.time_concert.slice(0, 5)}
+                    {concert.time_concert
+                      ? concert.time_concert.slice(0, 5)
+                      : "Heure non disponible"}
                   </div>
                 </div>
 
@@ -181,7 +185,7 @@ export default function ConcertsSection() {
                       fontWeight: 600,
                     }}
                   >
-                    {concert.address}
+                    {concert.address || "Adresse non disponible"}
                   </div>
 
                   <div
